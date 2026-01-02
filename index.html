@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Huntdle - Adivina el monstruo de Monster Hunter cada día. Un juego diario inspirado en Wordle.">
+  <meta name="keywords" content="Monster Hunter, juego, wordle, huntdle, monstruos, adivinar">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Huntdle - Monster Hunter Daily Game">
+  <meta property="og:description" content="¿Puedes adivinar el monstruo de Monster Hunter del día?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://huntdle.com">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Huntdle - Monster Hunter Daily Game">
+  <meta name="twitter:description" content="¿Puedes adivinar el monstruo de Monster Hunter del día?">
+  
+  <title>Huntdle - Monster Hunter Daily Game</title>
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏹</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1 class="title">🏹 HUNTDLE 🏹</h1>
+      <p class="subtitle">Adivina el Monstruo de Monster Hunter</p>
+      <div class="header-buttons">
+        <button id="tutorial-btn" class="icon-button" aria-label="Cómo jugar">
+          <span>❓</span>
+        </button>
+        <button id="stats-btn" class="icon-button" aria-label="Estadísticas">
+          <span>📊</span>
+        </button>
+        <button id="restart-btn" class="icon-button" aria-label="Nuevo monstruo (prueba)">
+          <span>🔄</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Game Area -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Input Section -->
+      <section class="input-section">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="monster-input" 
+            class="monster-input"
+            placeholder="Escribe el nombre del monstruo..."
+            autocomplete="off"
+            aria-label="Nombre del monstruo"
+          >
+          <ul id="autocomplete-list" class="autocomplete-list"></ul>
+        </div>
+        <button id="submit-guess" class="submit-button">
+          Adivinar
+        </button>
+      </section>
+
+      <!-- Error Message -->
+      <div id="error-message" class="error-message"></div>
+
+      <!-- Column Headers -->
+      <div class="grid-headers">
+        <div class="grid-header">Nombre</div>
+        <div class="grid-header">Tipo</div>
+        <div class="grid-header">Variante</div>
+        <div class="grid-header">Elemento</div>
+        <div class="grid-header">Alter</div>
+        <div class="grid-header">Color</div>
+        <div class="grid-header">Gen</div>
+      </div>
+
+      <!-- Game Grid -->
+      <section id="game-grid" class="game-grid" aria-live="polite">
+        <!-- Las filas de intentos se generarán dinámicamente aquí -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Hecho con ❤️ para la comunidad de Monster Hunter</p>
+      <p class="disclaimer">No afiliado con CAPCOM. Todos los derechos de Monster Hunter pertenecen a CAPCOM.</p>
+    </div>
+  </footer>
+
+  <!-- Tutorial Modal -->
+  <div id="tutorial-modal" class="modal">
+    <div class="modal-content">
+      <button id="close-tutorial" class="close-button" aria-label="Cerrar">&times;</button>
+      <h2>¿Cómo Jugar?</h2>
+      
+      <div class="tutorial-content">
+        <p>Adivina el <strong>Monstruo de Monster Hunter</strong> en 6 intentos.</p>
+        
+        <p>Cada intento te dará pistas sobre qué tan cerca estás:</p>
+        
+        <div class="tutorial-examples">
+          <div class="tutorial-example">
+            <div class="example-cell correct">
+              <span>Rathalos</span>
+            </div>
+            <p><strong>🟩 Verde:</strong> El atributo es correcto</p>
+          </div>
+          
+          <div class="tutorial-example">
+            <div class="example-cell partial">
+              <span>Flying Wyvern</span>
+            </div>
+            <p><strong>🟨 Amarillo:</strong> Estás cerca. Para tipos, significa que son de la misma familia (ambos Wyverns). Para generación, estás a ±1 generación.</p>
+          </div>
+          
+          <div class="tutorial-example">
+            <div class="example-cell incorrect">
+              <span>Fuego</span>
+            </div>
+            <p><strong>⬜ Gris:</strong> Este atributo no coincide</p>
+          </div>
+          
+          <div class="tutorial-example">
+            <div class="example-cell partial">
+              <span>3 ⬆️</span>
+            </div>
+            <p><strong>Flechas:</strong> La generación correcta es mayor (⬆️) o menor (⬇️)</p>
+          </div>
+        </div>
+
+        <h3>Atributos a Comparar:</h3>
+        <ul class="tutorial-attributes">
+          <li><strong>Nombre:</strong> El nombre del monstruo</li>
+          <li><strong>Tipo:</strong> Su clasificación (Flying Wyvern, Elder Dragon, etc.)</li>
+          <li><strong>Variante:</strong> Normal, Subespecie, Rare Species, Variant, Deviant</li>
+          <li><strong>Elemento:</strong> Su elemento principal</li>
+          <li><strong>Alter:</strong> Si es Risen, Afflicted, Apex, Tempered, etc.</li>
+          <li><strong>Color:</strong> Su color predominante</li>
+          <li><strong>Generación:</strong> En qué juego apareció primero (1-6)</li>
+        </ul>
+
+        <p class="tutorial-note">¡Un nuevo monstruo cada día a medianoche!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div id="stats-modal" class="modal">
+    <div class="modal-content">
+      <button id="close-stats" class="close-button" aria-label="Cerrar">&times;</button>
+      <h2>📊 Estadísticas</h2>
+      <div id="stats-content" class="stats-content">
+        <!-- Las estadísticas se generarán dinámicamente aquí -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div id="result-modal" class="modal">
+    <div class="modal-content result-modal-content">
+      <button id="close-result" class="close-button" aria-label="Cerrar">&times;</button>
+      
+      <h2 id="result-message" class="result-message"></h2>
+      
+      <div id="result-monster" class="result-monster">
+        <!-- La información del monstruo se generará aquí -->
+      </div>
+
+      <div class="result-actions">
+        <button id="share-btn" class="share-button">
+          📋 Compartir Resultado
+        </button>
+      </div>
+
+      <div id="next-monster-timer" class="next-monster-timer">
+        Próximo monstruo en: --:--:--
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/monsters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
